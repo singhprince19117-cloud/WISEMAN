@@ -1,0 +1,349 @@
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background-color: #2C1F14;
+    /* deep coffee brown, darker than the cream chatWindow */
+    border-right: 1px solid #3a322b;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 12px;
+    box-sizing: border-box;
+    color: #f0e9df;
+    /* warm off-white text */
+    font-family: "Segoe UI", sans-serif;
+    transition: width 0.2s ease, padding 0.2s ease;
+    overflow: hidden;
+}
+
+/* Collapsed state: slim bar with just the toggle icon top-left */
+.sidebar.closed {
+    width: 56px;
+    padding: 16px 12px;
+    align-items: flex-start;
+}
+
+/* Top row: brand name + toggle icon */
+.sidebar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    width: 100%;
+}
+
+.sidebar.closed .sidebar-top {
+    justify-content: flex-start;
+}
+
+.brand {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    color: #f0e9df;
+}
+
+.toggle-btn {
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--accent-tan, #d4a373);
+    padding: 8px;
+    border-radius: 8px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    flex-shrink: 0;
+}
+
+.toggle-btn:hover {
+    background-color: #3a322b;
+    color: #e2b98c;
+}
+
+/* New chat row */
+.newChat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #f0e9df;
+    background-color: #362d26;
+    border: 1px solid #453a31;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    transition: all 0.15s ease;
+}
+
+.newChat:hover {
+    border-color: var(--accent-tan, #d4a373);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.25);
+}
+
+.newChat i {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--accent-tan, #d4a373);
+    color: #2b2420;
+    border-radius: 50%;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+/* Recents label */
+.recents-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #8f8375;
+    margin: 4px 10px 8px;
+}
+
+/* Thread list */
+.history {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1;
+    overflow-y: auto;
+    width: 100%;
+}
+
+.history li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 10px;
+    margin-bottom: 3px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #c9beb0;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.history li:hover {
+    background-color: #362d26;
+    color: #f0e9df;
+}
+
+.history li.highlighted {
+    background-color: #453a31;
+    color: #f0e9df;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.thread-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+}
+
+.history li .delete-icon {
+    opacity: 0;
+    color: #8f8375;
+    font-size: 12px;
+    padding: 4px;
+    transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.history li:hover .delete-icon {
+    opacity: 1;
+}
+
+.history li .delete-icon:hover {
+    color: #e2836f;
+}
+
+.history::-webkit-scrollbar {
+    width: 5px;
+}
+
+.history::-webkit-scrollbar-thumb {
+    background-color: #453a31;
+    border-radius: 3px;
+}
+
+/* Footer: user info */
+.sign {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 8px 4px;
+    margin-top: 10px;
+    border-top: 1px solid #3a322b;
+    width: 100%;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--accent-tan, #d4a373);
+    color: #2b2420;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(212, 163, 115, 0.3);
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+.user-name {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #f0e9df;
+}
+
+.user-plan {
+    margin: 0;
+    font-size: 12px;
+    color: #8f8375;
+}
+
+/* ==========================================================
+   TOUCH DEVICES (any width)
+   .delete-icon only ever becomes visible via :hover, which
+   doesn't exist on touch — so on a phone or tablet it would be
+   permanently invisible and permanently unreachable, not just
+   hidden-until-hover. Show it by default whenever there's no
+   hover capability, and size it as a real tap target.
+   ========================================================== */
+@media (hover: none) {
+    .history li .delete-icon {
+        opacity: 0.6;
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    .history li .delete-icon:active {
+        color: #e2836f;
+        opacity: 1;
+    }
+}
+
+/* ==========================================================
+   RESPONSIVE — TABLET (≤1024px)
+   Still docked alongside the chat window, just narrower so the
+   conversation column keeps more room.
+   ========================================================== */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 220px;
+        height: 100dvh;
+    }
+
+    .sidebar.closed {
+        width: 52px;
+    }
+}
+
+/* ==========================================================
+   RESPONSIVE — MOBILE (≤640px)
+   A permanently docked sidebar — even the 56px collapsed rail —
+   eats too much of a phone-width screen. Below this breakpoint
+   the sidebar becomes a slide-in overlay instead of a flex
+   sibling: fixed position, off-canvas when closed, full-height
+   panel over the chat when open.
+
+   NOTE: this only handles the panel itself. The mobile hamburger
+   toggle that opens this panel now lives inline in ChatWindow's
+   navbar (see .navbar-left / .mobile-sidebar-toggle in
+   ChatWindow.css) rather than as a floating fixed button here —
+   that's what previously overlapped the brand title. This file
+   only owns the backdrop below.
+   ========================================================== */
+@media (max-width: 640px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(82vw, 300px);
+        height: 100dvh;
+        z-index: 200;
+        padding: 16px 12px;
+        padding-top: calc(16px + env(safe-area-inset-top, 0px));
+        padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 8px 0 30px rgba(0, 0, 0, 0.35);
+        transform: translateX(0);
+        transition: transform 0.25s ease;
+    }
+
+    /* Fully off-canvas rather than a collapsed icon rail — there's no
+       spare width on a phone to keep anything permanently docked. */
+    .sidebar.closed {
+        width: min(82vw, 300px);
+        align-items: stretch;
+        transform: translateX(-100%);
+    }
+
+    .sidebar.closed .sidebar-top {
+        justify-content: space-between;
+    }
+
+    .history li {
+        padding: 12px 10px;
+        font-size: 15px;
+    }
+
+    .newChat {
+        padding: 12px 10px;
+    }
+}
+
+@media (max-width: 420px) {
+    .sidebar {
+        width: min(86vw, 280px);
+    }
+
+    .sidebar.closed {
+        width: min(86vw, 280px);
+    }
+}
+
+/* Tap-outside-to-close backdrop, shown only while the sidebar is open
+   on mobile. Rendered conditionally in JSX (ChatWindow.jsx) — it needs
+   a click handler that closes the sidebar, which a stylesheet can't
+   add on its own. */
+.sidebar-backdrop {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(20, 15, 10, 0.45);
+        z-index: 190;
+        /* One below .sidebar (200), so the sidebar panel itself still
+           sits above the dimmed backdrop while open. */
+        animation: backdrop-fade-in 0.2s ease;
+    }
+}
+
+@keyframes backdrop-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap');
+
+:root {
+  --bg-creamy: #fdfaf5;
+  /* Main Background */
+  --sidebar-oat: #f3eee3;
+  /* Sidebar background */
+  --text-coffee: #4a3f35;
+  /* Deep brown text */
+  --accent-tan: #d4a373;
+  /* Warm tan for highlights */
+  --border-soft: #e5dec9;
+  /* Subtle borders */
+  --white-ivory: #ffffff;
+  /* Message bubbles */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Outfit', sans-serif;
+}
+
+.app {
+  display: flex;
+  height: 100dvh;
+  width: 100vw;
+  background-color: var(--bg-creamy);
+  color: var(--text-coffee);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sidebar-oat);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-soft);
+  border-radius: 10px;
+}

@@ -1,0 +1,20 @@
+Backend/node_modules
+Backend/.env
+Frontend/node_modules
+Backend/voice-backend/.env
+
+# Python System Cache
+**/__pycache__/
+*.pyc
+
+# Massive Kokoro V1.0 Models & Voice packs
+*.onnx
+*.bin
+*.pt
+*.pth
+
+# Code editor environment configurations
+.vscode/
+
+# Node modules
+node_modules/
